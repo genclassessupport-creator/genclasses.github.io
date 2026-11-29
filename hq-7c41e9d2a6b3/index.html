@@ -408,9 +408,9 @@ function h(tag,cls,text){var e=document.createElement(tag);if(cls){e.className=c
 function sv(tag,attrs){var e=document.createElementNS(NS,tag);if(attrs){for(var k in attrs){if(Object.prototype.hasOwnProperty.call(attrs,k)){e.setAttribute(k,String(attrs[k]));}}}return e;}
 function clear(e){while(e&&e.firstChild){e.removeChild(e.firstChild);}}
 function list(x){if(!Array.isArray(x)){return [];}return x.filter(function(i){return i&&typeof i==='object';});}
-function strs(x){if(!Array.isArray(x)){return [];}return x.filter(function(i){return i!==null&&i!==undefined;}).map(function(i){return String(i);});}
+function strs(x){if(!Array.isArray(x)){return [];}return x.filter(function(i){return i!==null&&i!==undefined;}).map(function(i){return txt(i);});}
 function isNum(x){return typeof x==='number'&&isFinite(x);}
-function txt(x){return(x===null||x===undefined)?'':String(x);}
+function txt(x){if(x===null||x===undefined){return '';}if(typeof x==='object'&&!Array.isArray(x)){var v=(x.en!==null&&x.en!==undefined&&x.en!=='')?x.en:((x.hi!==null&&x.hi!==undefined&&x.hi!=='')?x.hi:null);if(v===null){for(var k in x){if(Object.prototype.hasOwnProperty.call(x,k)&&x[k]!==null&&x[k]!==undefined){v=x[k];break;}}}return(v===null||v===undefined)?'':(typeof v==='object'?txt(v):String(v));}return String(x);}
 function up(x){return txt(x).toUpperCase();}
 function pad(n){return(n<10?'0':'')+n;}
 function fmt(n){if(!isNum(n)){return '--';}try{return n.toLocaleString('en-IN');}catch(e){return String(n);}}
