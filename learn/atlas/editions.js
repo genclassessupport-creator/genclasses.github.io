@@ -35,6 +35,14 @@ const atlasEditions = [
    shots:['A से B तक कपड़ा 1 से 2 मीटर होता है और अनाज 9 से 7 किलोग्राम। इस अतिरिक्त मीटर की अवसर लागत 2 किलोग्राम अनाज है।','From A to B, cloth rises from 1 to 2 metres while grain falls from 9 to 7 kilograms. That extra metre costs 2 kilograms of forgone grain.',
           'B से C तक फिर 1 मीटर कपड़ा बढ़ता है। अब अनाज 7 से 4 किलोग्राम होता है। इस बार 3 किलोग्राम अनाज छोड़ना पड़ता है।','From B to C, cloth again increases by 1 metre. Grain now falls from 7 to 4 kilograms, so this metre costs 3 kilograms of grain.'],
    observe:['दोनों क्षैतिज कदम बराबर हैं। दूसरी ऊर्ध्वाधर गिरावट बड़ी है। इस उदाहरण में अतिरिक्त कपड़े के लिए क्रमशः अधिक अनाज छोड़ना पड़ता है।','Both horizontal steps have the same length. The second vertical drop is larger. In this example, each additional metre of cloth requires giving up more grain.']
+ },
+ {
+   id:'seasonal-noon-shadow', date:'2026-12-02T09:00:00+05:30',
+   title:['ऋतु के साथ दोपहर की छाया','How the noon shadow changes with season'],
+   lesson:['30° उत्तर अक्षांश पर समतल भूमि में 1 मीटर की सीधी छड़ है। स्थानीय सौर दोपहर में इसकी छाया उत्तर की ओर पड़ती है।','A one-metre vertical pole stands on level ground at 30° N. At local solar noon its shadow points north.'],
+   shots:['जून अयनांत पर सूर्य क्षितिज से लगभग 83.5° ऊपर है। छड़ की चोटी से आती किरण जमीन को उसके आधार के बहुत पास छूती है।','At the June solstice the Sun is about 83.5° above the horizon. Trace the ray past the pole tip. It reaches the ground very close to the base.',
+          'विषुव पर सूर्य की ऊँचाई 60° होती है। दिसंबर अयनांत तक यह लगभग 36.5° रह जाती है। उसी छड़ की छाया लंबी होती जाती है।','At an equinox the noon Sun is 60° above the horizon. By the December solstice its altitude is about 36.5°. The same pole casts a longer shadow.'],
+   observe:['पैमाने पर जाँचें। 1 मीटर की छड़ की छाया जून में लगभग 0.11 मीटर और दिसंबर में लगभग 1.35 मीटर है। छाया की लंबाई = छड़ की ऊँचाई ÷ tan(सौर ऊँचाई)।','Check the ruler. A one-metre pole casts a shadow of about 0.11 m in June and 1.35 m in December. Shadow length equals pole height divided by the tangent of solar altitude.']
  }
 ];
 function geologyScene(id){
