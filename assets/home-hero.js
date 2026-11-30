@@ -132,7 +132,7 @@
     ['आज का करंट', "Today's current affairs", 'current affairs करेंट अफेयर्स daily news samachar', '#daily-ca', 'c'],
     ['बुकलेट और निःशुल्क PDF', 'Booklets and free PDFs', 'pdf download डाउनलोड booklet notes', '/downloads/', 'p'],
     ['राजव्यवस्था PYQ · 960 प्रश्न', 'Polity PYQ · 960 questions', 'polity संविधान constitution rajvyavastha', '/polity/', 't'],
-    ['डेली 5 क्विज़', 'Daily 5 quiz', 'daily quiz रोज़ प्रश्न', '/daily/', 't'],
+    ['डेली करंट क्विज़', 'Daily current affairs quiz', 'daily quiz करंट अफ़ेयर्स रोज़ प्रश्न', '/daily/', 't'],
     ['टेस्ट सीरीज़ (सभी टेस्ट)', 'Test series (all tests)', 'test series सभी', '#tests', 't'],
     ['UP TGT/PGT और GIC मॉक', 'UP TGT/PGT & GIC mocks', 'tgt pgt gic teacher शिक्षक', '/up-tgt-pgt-gic-mock/', 't'],
     ['CSAT हब', 'CSAT hub', 'csat maths reasoning गणित तर्कशक्ति hindi english', '/csat/', 't'],

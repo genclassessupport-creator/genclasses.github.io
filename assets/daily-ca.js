@@ -292,7 +292,7 @@
           '<div class="dcc-track" tabindex="0" aria-label="' + (en() ? 'Current affairs points' : 'करंट अफेयर्स के बिंदु') + '">' + cardsHtml() + '</div>' +
           '<div class="dcc-bottom"><div class="dcc-more">' +
             '<a href="/up-ca/#aaj">' + (en() ? 'See all points →' : 'सभी बिंदु देखें →') + '</a>' +
-            '<a href="/daily/">' + (en() ? 'Daily 5 quiz →' : 'डेली 5 क्विज़ →') + '</a>' +
+            '<a href="/daily/">' + (en() ? 'Today\'s quiz on this news →' : 'इन ख़बरों का आज का क्विज़ →') + '</a>' +
           '</div><div class="dcc-arrows">' +
             '<button type="button" class="dcc-arrow" data-d="-1" aria-label="' + (en() ? 'Previous' : 'पिछला') + '">‹</button>' +
             '<button type="button" class="dcc-arrow" data-d="1" aria-label="' + (en() ? 'Next' : 'अगला') + '">›</button>' +

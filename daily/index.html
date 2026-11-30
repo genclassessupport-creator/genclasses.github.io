@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daily 5 Quiz — GenClasses</title>
-<meta name="description" content="रोज़ के 5 प्रश्न — CSAT / GS डेली क्विज़ — GenClasses">
+<title>डेली करंट अफ़ेयर्स क्विज़ — GenClasses</title>
+<meta name="description" content="रोज़ की करंट अफ़ेयर्स पर UPPCS/UPSC स्तर के 10 प्रश्न — कथन, युग्म और स्थैतिक GK सहित, व्याख्या और अंक के साथ — GenClasses">
 <meta name="theme-color" content="#F3EDDF">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -32,22 +32,203 @@
   <button class="lang-btn" id="langBtn" type="button" aria-label="Language">EN</button>
   <button class="theme-btn" id="themeBtn" aria-label="Theme">🌙</button>
 </div></nav>
+<style>
+.cq-hero{padding:34px 0 16px;display:grid;gap:10px}
+.cq-hero h1{font-size:clamp(26px,4.6vw,42px)}
+.cq-hero p{max-width:700px;font-weight:300}
+.cq-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.cq-badges span{font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;border:1px solid var(--line-2);color:var(--gold-hi);background:rgba(217,174,95,.08)}
+.cq-days{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px;scrollbar-width:thin}
+.cq-day{flex:0 0 auto;border:1px solid var(--line-2);background:var(--glass);color:var(--cream);border-radius:12px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:center;line-height:1.3}
+.cq-day small{display:block;font-weight:400;font-size:11.5px;color:var(--mist)}
+.cq-day.on{border-color:var(--gold);box-shadow:inset 0 0 0 1.5px var(--gold)}
+.cq-day .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-left:6px;vertical-align:middle}
+.cq-bar{position:sticky;top:64px;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 14px;margin:6px 0 14px;border-radius:14px;border:1px solid var(--line);background:var(--ink1)}
+.cq-bar .lab{font-size:13.5px;font-weight:700;color:var(--cream);white-space:nowrap}
+.cq-track{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.cq-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-hi));transition:width .25s}
+.cq-time{font-size:13px;font-variant-numeric:tabular-nums;color:var(--mist);white-space:nowrap}
+.cq-card{margin:14px 0;padding:18px 16px;border-radius:16px;border:1px solid var(--line);background:var(--glass)}
+.cq-meta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.5px;color:var(--gold);margin-bottom:8px}
+.cq-q{color:var(--cream);font-weight:600;font-size:16.5px;line-height:1.7;margin-bottom:12px}
+.cq-q .st{display:block;padding-left:22px;text-indent:-22px;margin:3px 0;font-weight:500}
+.cq-q .ask{display:block;margin-top:6px;font-weight:700}
+.cq-opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:15.5px;color:var(--cream);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:7px 0;cursor:pointer;transition:border-color .15s,background .15s}
+.cq-opt b{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line-2);font-size:13px;color:var(--gold-hi)}
+.cq-opt:hover{border-color:var(--line-2)}
+.cq-opt.pick{border-color:var(--gold);background:rgba(217,174,95,.10)}
+.cq-opt.pick b{background:var(--gold);color:var(--ink0);border-color:var(--gold)}
+.done .cq-opt{cursor:default}
+.cq-opt.right{border-color:#2E9E6A;background:rgba(46,158,106,.12)}
+.cq-opt.right b{background:#2E9E6A;border-color:#2E9E6A;color:#fff}
+.cq-opt.wrong{border-color:#D1495B;background:rgba(209,73,91,.10)}
+.cq-opt.wrong b{background:#D1495B;border-color:#D1495B;color:#fff}
+.cq-why{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;border-left:3.5px solid var(--gold);background:var(--ink1);color:var(--cream);font-size:15px;line-height:1.7}
+.done .cq-why{display:block}
+.cq-why .res{font-weight:800;display:block;margin-bottom:4px}
+.cq-why .res.ok{color:#2E9E6A}.cq-why .res.no{color:#D1495B}.cq-why .res.skip{color:var(--mist)}
+.cq-why a{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--gold-hi);border-bottom:1px dashed var(--line-2)}
+.cq-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.cq-actions .btn{cursor:pointer;border:0;font:inherit;font-weight:800}
+.cq-score{display:none;margin:18px 0;padding:20px 18px;border-radius:18px;border:1px solid var(--line-2);background:var(--ink1)}
+.cq-score.show{display:block}
+.cq-score h2{font-size:clamp(22px,3.6vw,30px);margin-bottom:4px}
+.cq-big{font-family:'Rozha One',serif;font-size:clamp(40px,8vw,60px);color:var(--gold-hi);line-height:1.1}
+.cq-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0 6px}
+.cq-stats div{padding:10px 12px;border-radius:12px;border:1px solid var(--line);text-align:center}
+.cq-stats b{display:block;font-size:22px;color:var(--cream)}
+.cq-stats small{font-size:12.5px}
+.cq-msg{margin-top:8px;color:var(--cream)}
+.cq-empty{padding:28px 18px;border-radius:16px;border:1px dashed var(--line-2);text-align:center;color:var(--cream)}
+@media(max-width:600px){.cq-bar{top:58px}.cq-card{padding:15px 12px}.cq-q{font-size:15.5px}.cq-opt{font-size:15px}}
+</style>
 <main class="wrap">
 
-<div class="breadcrumb"><a href="/">होम</a> · <span data-hi>डेली क्विज़</span><span data-en>Daily Quiz</span></div>
-<section class="hero-mini">
-  <span class="eyebrow">DAILY 5 · CSAT / GS</span>
-  <h1 data-hi>आज के 5 प्रश्न</h1>
-  <h1 data-en>Today's 5 Questions</h1>
-  <p data-hi>हर दिन नए 5 प्रश्न। उत्तर खोलें, संबंधित विषय पढ़ें और दोस्तों के साथ Telegram पर साझा करें।</p>
-  <p data-en>5 fresh questions every day. Reveal answers, read the related topic and share with friends on Telegram.</p>
-  <p id="dailyDate" style="font-weight:800;color:var(--gold-hi)"></p>
-  <a class="btn btn-gold share-btn" id="tgShare" target="_blank" rel="noopener"><span data-hi>Telegram पर साझा करें</span><span data-en>Share on Telegram</span></a>
+<div class="breadcrumb"><a href="/">होम</a> · <span data-hi>डेली करंट अफ़ेयर्स क्विज़</span><span data-en>Daily Current Affairs Quiz</span></div>
+
+<section class="cq-hero">
+  <span class="eyebrow">DAILY CURRENT AFFAIRS QUIZ · UPPCS / UPSC</span>
+  <h1><span data-hi>आज की ख़बरें, परीक्षा वाले प्रश्न</span><span data-en>Today's news, exam-style questions</span></h1>
+  <p><span data-hi>रोज़ शाम उसी दिन की करंट अफ़ेयर्स से 10 नए प्रश्न — कथन, युग्म और स्थैतिक GK के जाल सहित, ठीक वैसे जैसे आयोग पूछता है। पहले सब हल करें, फिर जमा करके अंक, सही उत्तर और व्याख्या देखें।</span><span data-en>Every evening, 10 fresh questions from that day's current affairs — with statements, pairs and static GK traps, just the way the commission asks. Attempt all, then submit to see your score, answers and explanations.</span></p>
+  <div class="cq-badges"><span data-hi>10 प्रश्न</span><span data-en>10 questions</span><span data-hi>हर सही +2, हर ग़लत −0.66</span><span data-en>+2 right, −0.66 wrong</span><span data-hi>सोमवार से शनिवार</span><span data-en>Monday to Saturday</span></div>
 </section>
-<div id="dailyQuiz"><p data-hi>लोड हो रहा है…</p><p data-en>Loading…</p></div>
-<p class="note"><span data-hi><strong>नोट:</strong> ये अभ्यास प्रश्न हैं। कल फिर आइए — नए 5 प्रश्न मिलेंगे।</span><span data-en><strong>Note:</strong> These are practice questions. Come back tomorrow for 5 new ones.</span></p>
+
+<div class="cq-days" id="cqDays" role="group" aria-label="तारीख़ चुनें"></div>
+<div id="cqRoot"><div class="cq-empty"><span data-hi>प्रश्न लोड हो रहे हैं…</span><span data-en>Loading questions…</span></div></div>
+
+<p class="note"><span data-hi><strong>नोट:</strong> हर दिन का क्विज़ उसी दिन के करंट अफ़ेयर्स से बनता है, जो शाम लगभग 8 बजे तक जुड़ जाता है। हर प्रश्न के नीचे ख़बर का मूल स्रोत भी दिया है।</span><span data-en><strong>Note:</strong> Each day's quiz is built from that day's current affairs and is added by about 8 PM. The original news source is linked under every question.</span></p>
 
 </main>
+<script>
+(function(){
+  var root=document.getElementById('cqRoot'), daysEl=document.getElementById('cqDays');
+  var DATA=null, cur=null, picks=[], done=false, t0=0, timer=null;
+  var MON=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+  var MON_EN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var WD=['रवि','सोम','मंगल','बुध','गुरु','शुक्र','शनि'], WD_EN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  function E(){return document.documentElement.getAttribute('lang')==='en';}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function dParts(ds){var p=ds.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);return {d:+p[2],m:+p[1]-1,y:+p[0],w:d.getDay()};}
+  function dLabel(ds,long){var x=dParts(ds);if(E())return x.d+' '+MON_EN[x.m]+(long?' '+x.y:'');return x.d+' '+MON[x.m]+(long?' '+x.y:'');}
+  function key(ds){return 'gen_caq_'+ds;}
+  function load(ds){try{return JSON.parse(localStorage.getItem(key(ds))||'null');}catch(e){return null;}}
+  function save(ds,obj){try{localStorage.setItem(key(ds),JSON.stringify(obj));}catch(e){}}
+  function qText(q){
+    var t=E()&&q.q_en?q.q_en:q.q, lines=t.split('\n'), out='';
+    lines.forEach(function(l,i){
+      if(/^\d+\.\s/.test(l)) out+='<span class="st">'+esc(l)+'</span>';
+      else if(i===lines.length-1&&lines.length>1) out+='<span class="ask">'+esc(l)+'</span>';
+      else out+='<span>'+esc(l)+'</span>';
+    });
+    return out;
+  }
+  function paintDays(){
+    daysEl.innerHTML=DATA.days.slice(0,14).map(function(d){
+      var x=dParts(d.date), st=load(d.date);
+      return '<button type="button" class="cq-day'+(cur&&cur.date===d.date?' on':'')+'" data-d="'+d.date+'" aria-pressed="'+(cur&&cur.date===d.date)+'">'+dLabel(d.date)+(st&&st.done?'<span class="dot" title="हल किया"></span>':'')+'<small>'+(E()?WD_EN[x.w]:WD[x.w]+'वार')+'</small></button>';
+    }).join('');
+  }
+  function score(){
+    var r=0,w=0,s=0;cur.questions.forEach(function(q,i){if(picks[i]==null)s++;else if(picks[i]===q.a)r++;else w++;});
+    return {r:r,w:w,s:s,m:Math.round((r*2-w*2/3)*100)/100,max:cur.questions.length*2};
+  }
+  function bar(){
+    var n=picks.filter(function(p){return p!=null;}).length, tot=cur.questions.length;
+    var lab=document.getElementById('cqLab'), fill=document.getElementById('cqFill');
+    if(lab) lab.textContent=(E()?'Answered ':'हल किए ')+n+'/'+tot;
+    if(fill) fill.style.width=(n/tot*100)+'%';
+  }
+  function tick(){
+    var el=document.getElementById('cqTime'); if(!el) return;
+    var s=done?(load(cur.date)||{}).sec||0:Math.floor((Date.now()-t0)/1000);
+    el.textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2);
+  }
+  function paint(){
+    var L='abcd', html='';
+    html+='<div class="cq-bar"><span class="lab" id="cqLab"></span><div class="cq-track"><div class="cq-fill" id="cqFill"></div></div><span class="cq-time">⏱ <span id="cqTime">00:00</span></span></div>';
+    html+='<div class="cq-score'+(done?' show':'')+'" id="cqScore"></div>';
+    cur.questions.forEach(function(q,i){
+      var o=E()&&q.o_en?q.o_en:q.o, why=E()&&q.why_en?q.why_en:q.why, tag=E()&&q.tag_en?q.tag_en:q.tag_hi;
+      html+='<div class="cq-card'+(done?' done':'')+'" id="cq'+i+'"><div class="cq-meta"><span>'+(E()?'Q':'प्रश्न ')+(i+1)+'</span><span>'+esc(tag)+'</span></div><div class="cq-q">'+qText(q)+'</div>';
+      o.forEach(function(t,j){
+        var c='';
+        if(done){if(j===q.a)c=' right';else if(picks[i]===j)c=' wrong';}
+        else if(picks[i]===j)c=' pick';
+        html+='<button type="button" class="cq-opt'+c+'" data-q="'+i+'" data-o="'+j+'"'+(done?' disabled':'')+'><b>'+L[j]+'</b><span>'+esc(t)+'</span></button>';
+      });
+      var res='';
+      if(done){
+        if(picks[i]==null) res='<span class="res skip">'+(E()?'Skipped':'छोड़ा')+' — '+(E()?'answer':'सही उत्तर')+': ('+L[q.a]+')</span>';
+        else if(picks[i]===q.a) res='<span class="res ok">'+(E()?'Correct':'सही')+' ✓</span>';
+        else res='<span class="res no">'+(E()?'Wrong':'ग़लत')+' — '+(E()?'answer':'सही उत्तर')+': ('+L[q.a]+')</span>';
+      }
+      html+='<div class="cq-why">'+res+esc(why)+(q.src?'<br><a href="'+esc(q.src)+'" target="_blank" rel="noopener">'+(E()?'Read the news source →':'ख़बर का मूल स्रोत पढ़ें →')+'</a>':'')+'</div></div>';
+    });
+    html+='<div class="cq-actions">'+(done?'<button type="button" class="btn btn-gold" id="cqRetry">'+(E()?'Attempt again':'फिर से हल करें')+'</button>':'<button type="button" class="btn btn-gold" id="cqSubmit">'+(E()?'Submit & see score':'जमा करें और अंक देखें')+'</button>')+
+      '<a class="btn btn-ghost" id="cqShare" target="_blank" rel="noopener">'+(E()?'Share on Telegram':'Telegram पर साझा करें')+'</a></div>';
+    root.innerHTML=html;
+    if(done) paintScore();
+    bar(); tick(); share();
+  }
+  function paintScore(){
+    var s=score(), pct=Math.round(s.r/cur.questions.length*100), msg;
+    if(pct>=80) msg=E()?'Excellent — you are reading the news the exam way.':'बहुत बढ़िया — आप ख़बरें परीक्षा की नज़र से पढ़ रहे हैं।';
+    else if(pct>=50) msg=E()?'Good. Read the explanations of the wrong ones once more.':'अच्छा है। ग़लत प्रश्नों की व्याख्या एक बार और पढ़ लीजिए।';
+    else msg=E()?'Go through the explanations below — each trap teaches one fact.':'नीचे की व्याख्याएँ ध्यान से पढ़िए — हर जाल एक तथ्य पक्का कर देता है।';
+    document.getElementById('cqScore').innerHTML='<h2>'+(E()?'Your result · ':'आपका परिणाम · ')+dLabel(cur.date,true)+'</h2><div class="cq-big">'+s.m+' / '+s.max+'</div>'+
+      '<div class="cq-stats"><div><b>'+s.r+'</b><small>'+(E()?'Correct':'सही')+'</small></div><div><b>'+s.w+'</b><small>'+(E()?'Wrong':'ग़लत')+'</small></div><div><b>'+s.s+'</b><small>'+(E()?'Skipped':'छोड़े')+'</small></div><div><b>'+pct+'%</b><small>'+(E()?'Accuracy':'शुद्धता')+'</small></div></div><p class="cq-msg">'+msg+'</p>';
+  }
+  function share(){
+    var a=document.getElementById('cqShare'); if(!a) return;
+    var txt='GenClasses डेली करंट अफ़ेयर्स क्विज़ — '+dLabel(cur.date,true);
+    if(done){var s=score();txt+=' | मेरे अंक: '+s.m+'/'+s.max+'. आप भी हल कीजिए:';}
+    a.href='https://t.me/share/url?url='+encodeURIComponent('https://genclasses.com/daily/')+'&text='+encodeURIComponent(txt);
+  }
+  function open(ds){
+    cur=DATA.days.filter(function(d){return d.date===ds;})[0]||DATA.days[0];
+    var st=load(cur.date);
+    picks=st&&st.picks?st.picks.slice():cur.questions.map(function(){return null;});
+    done=!!(st&&st.done); t0=Date.now()-((st&&st.sec)||0)*1000;
+    paintDays(); paint();
+    if(timer) clearInterval(timer); timer=setInterval(tick,1000);
+  }
+  root.addEventListener('click',function(e){
+    var b=e.target.closest('.cq-opt');
+    if(b&&!done){
+      var i=+b.getAttribute('data-q'), j=+b.getAttribute('data-o');
+      picks[i]=(picks[i]===j)?null:j;
+      save(cur.date,{picks:picks,done:false,sec:Math.floor((Date.now()-t0)/1000)});
+      var card=document.getElementById('cq'+i);
+      card.querySelectorAll('.cq-opt').forEach(function(x){x.classList.toggle('pick',+x.getAttribute('data-o')===picks[i]);});
+      bar(); return;
+    }
+    if(e.target.closest('#cqSubmit')){
+      var left=picks.filter(function(p){return p==null;}).length;
+      if(left&&!e.target.closest('#cqSubmit').getAttribute('data-sure')){
+        var btn=e.target.closest('#cqSubmit'); btn.setAttribute('data-sure','1');
+        btn.textContent=(E()?left+' left — tap again to submit':left+' प्रश्न बाक़ी — फिर भी जमा करने को दोबारा दबाएँ'); return;
+      }
+      done=true; save(cur.date,{picks:picks,done:true,sec:Math.floor((Date.now()-t0)/1000)});
+      paintDays(); paint(); document.getElementById('cqScore').scrollIntoView({behavior:'smooth',block:'start'}); return;
+    }
+    if(e.target.closest('#cqRetry')){
+      try{localStorage.removeItem(key(cur.date));}catch(x){}
+      open(cur.date); window.scrollTo({top:daysEl.offsetTop-80,behavior:'smooth'});
+    }
+  });
+  daysEl.addEventListener('click',function(e){var b=e.target.closest('.cq-day');if(b) open(b.getAttribute('data-d'));});
+  document.addEventListener('gen-lang',function(){if(cur){paintDays();paint();}});
+  fetch('/daily/quiz.json?v='+Math.floor(Date.now()/600000)).then(function(r){return r.json();}).then(function(d){
+    if(!d||!d.days||!d.days.length) throw 0;
+    d.days.sort(function(a,b){return a.date<b.date?1:-1;});
+    DATA=d; var want=(location.hash||'').replace('#','');
+    open(/^\d{4}-\d{2}-\d{2}$/.test(want)?want:d.days[0].date);
+  }).catch(function(){
+    root.innerHTML='<div class="cq-empty">'+(E()?'Could not load the quiz. Please refresh.':'क्विज़ लोड नहीं हो सका। पन्ना दोबारा खोलें।')+'</div>';
+  });
+})();
+</script>
+
 <footer class="hub-foot">
   <p><a href="/">GenClasses</a> · <a href="https://t.me/genclassesofficial" target="_blank" rel="noopener">Telegram</a> · <a href="mailto:genclassessupport@gmail.com">Email</a></p>
   <p style="margin-top:8px;font-size:12px"><span data-hi>आधिकारिक अधिसूचना अवश्य देखें। सामग्री परीक्षा तैयारी हेतु।</span><span data-en>Always verify the latest official notification. Content for exam prep.</span></p>
