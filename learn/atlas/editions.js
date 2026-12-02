@@ -43,6 +43,14 @@ const atlasEditions = [
    shots:['जून अयनांत पर सूर्य क्षितिज से लगभग 83.5° ऊपर है। छड़ की चोटी से आती किरण जमीन को उसके आधार के बहुत पास छूती है।','At the June solstice the Sun is about 83.5° above the horizon. Trace the ray past the pole tip. It reaches the ground very close to the base.',
           'विषुव पर सूर्य की ऊँचाई 60° होती है। दिसंबर अयनांत तक यह लगभग 36.5° रह जाती है। उसी छड़ की छाया लंबी होती जाती है।','At an equinox the noon Sun is 60° above the horizon. By the December solstice its altitude is about 36.5°. The same pole casts a longer shadow.'],
    observe:['पैमाने पर जाँचें। 1 मीटर की छड़ की छाया जून में लगभग 0.11 मीटर और दिसंबर में लगभग 1.35 मीटर है। छाया की लंबाई = छड़ की ऊँचाई ÷ tan(सौर ऊँचाई)।','Check the ruler. A one-metre pole casts a shadow of about 0.11 m in June and 1.35 m in December. Shadow length equals pole height divided by the tangent of solar altitude.']
+ },
+ {
+   id:'buoyancy-apparent-weight', date:'2026-12-04T09:00:00+05:30',
+   title:['उत्प्लावन और आभासी भार','Buoyancy and apparent weight'],
+   lesson:['2 kg द्रव्यमान और 1 L आयतन का ठोस गुटका बलमापी से लटका है। g लगभग 10 m/s² मानें। हवा में बलमापी 20 N दिखाता है।','A force meter supports a solid block of mass 2 kg and volume 1 L. Take g as 10 m/s². The meter reads 20 N in air.'],
+   shots:['गुटका धीरे-धीरे पानी में उतरता है। आधा डूबने पर 0.5 L पानी हटता है। उस पानी का भार 5 N है, इसलिए बलमापी 15 N दिखाता है।','Lower the block slowly. At half immersion it displaces 0.5 L of water weighing 5 N. The upward buoyant force reduces the meter reading to 15 N.',
+          'पूरा गुटका डूबने पर 1 L पानी हटता है। उत्प्लावन बल 10 N और बलमापी का पाठ्यांक 10 N है। गुटके का वास्तविक भार अब भी 20 N है।','Fully submerged, the block displaces 1 L of water. The upthrust is 10 N and the meter reads 10 N. The actual weight is still 20 N.'],
+   observe:['पूरा डूबा गुटका और नीचे जाता है। देखें कि बलमापी 10 N पर रहता है। समान घनत्व वाले पानी में विस्थापित आयतन वही रहने से उत्प्लावन बल भी वही रहता है।','Watch the fully submerged block descend farther. The meter stays at 10 N. In water of uniform density, the displaced volume and hence the upthrust stay constant.']
  }
 ];
 function geologyScene(id){
