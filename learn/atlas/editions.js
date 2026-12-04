@@ -51,6 +51,14 @@ const atlasEditions = [
    shots:['गुटका धीरे-धीरे पानी में उतरता है। आधा डूबने पर 0.5 L पानी हटता है। उस पानी का भार 5 N है, इसलिए बलमापी 15 N दिखाता है।','Lower the block slowly. At half immersion it displaces 0.5 L of water weighing 5 N. The upward buoyant force reduces the meter reading to 15 N.',
           'पूरा गुटका डूबने पर 1 L पानी हटता है। उत्प्लावन बल 10 N और बलमापी का पाठ्यांक 10 N है। गुटके का वास्तविक भार अब भी 20 N है।','Fully submerged, the block displaces 1 L of water. The upthrust is 10 N and the meter reads 10 N. The actual weight is still 20 N.'],
    observe:['पूरा डूबा गुटका और नीचे जाता है। देखें कि बलमापी 10 N पर रहता है। समान घनत्व वाले पानी में विस्थापित आयतन वही रहने से उत्प्लावन बल भी वही रहता है।','Watch the fully submerged block descend farther. The meter stays at 10 N. In water of uniform density, the displaced volume and hence the upthrust stay constant.']
+ },
+ {
+   id:'rainfall-runoff', date:'2026-12-06T09:00:00+05:30',
+   title:['वर्षा से सतही अपवाह तक','From rainfall to surface runoff'],
+   lesson:['एक ही ढाल वाले दो भूखंडों का क्षैतिज क्षेत्रफल 1-1 m² है। दोनों पर 10 mm वर्षा होती है। हर भूखंड को कुल 10 L पानी मिलता है।','Two plots have the same slope and a horizontal area of 1 m² each. A 10 mm shower delivers 10 L of water to each plot.'],
+   shots:['घास वाले भूखंड में कुछ पानी मिट्टी में रिसता है। सतह से बाहर बहने वाला पानी किनारे के पात्र में जमा होता है।','On the grassy plot, some water infiltrates the soil. Water that flows off the surface collects in the measuring vessel.',
+          'पक्की सतह में पानी कम रिसता है। दोनों पात्रों में जमा पानी को उनकी समान मापनी पर पढ़ें।','Less water infiltrates the paved surface. Read the collected runoff against the same scale on both vessels.'],
+   observe:['इस उदाहरण में घास से 2 L और पक्की सतह से 8 L अपवाह मिला। वर्षा के आयतन से भाग देने पर अपवाह गुणांक क्रमशः 0.2 और 0.8 है। वास्तविक मान मिट्टी और वर्षा की दशाओं पर निर्भर हैं।','In this example grass yields 2 L of runoff and paving yields 8 L. Divide by the 10 L of rain to get runoff coefficients of 0.2 and 0.8. Actual values depend on soil and storm conditions.']
  }
 ];
 function geologyScene(id){
